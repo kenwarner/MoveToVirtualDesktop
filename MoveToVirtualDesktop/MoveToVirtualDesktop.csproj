@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22000.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MoveToVirtualDesktop</AssemblyName>
+    <RootNamespace>MoveToVirtualDesktop</RootNamespace>
+    <ApplicationIcon>Assets\MoveToVirtualDesktop.ico</ApplicationIcon>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.0.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.4" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <InnoSetupCompiler Condition="'$(InnoSetupCompiler)' == '' and Exists('C:\Program Files (x86)\Inno Setup 6\ISCC.exe')">C:\Program Files (x86)\Inno Setup 6\ISCC.exe</InnoSetupCompiler>
+    <InnoSetupCompiler Condition="'$(InnoSetupCompiler)' == '' and Exists('C:\Program Files\Inno Setup 6\ISCC.exe')">C:\Program Files\Inno Setup 6\ISCC.exe</InnoSetupCompiler>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\MoveToVirtualDesktop.ico" />
+    <None Update="Assets\MoveToVirtualDesktop.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+
+  <Target Name="CompileInstallerOnReleaseBuild" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(CompileInstaller)' == 'true'">
+    <Error Condition="'$(InnoSetupCompiler)' == ''" Text="Inno Setup compiler was not found. Install Inno Setup 6 or pass /p:InnoSetupCompiler=&quot;C:\Path\To\ISCC.exe&quot;." />
+    <Message Importance="high" Text="Publishing self-contained Release output for the installer..." />
+    <Exec Command="dotnet publish &quot;$(MSBuildProjectFullPath)&quot; --configuration $(Configuration) --no-build /p:CompileInstaller=false" />
+    <Message Importance="high" Text="Compiling installer with Inno Setup..." />
+    <Exec Command="&quot;$(InnoSetupCompiler)&quot; &quot;$(MSBuildProjectDirectory)\..\Setup.iss&quot;" WorkingDirectory="$(MSBuildProjectDirectory)\.." />
+  </Target>
+</Project>
