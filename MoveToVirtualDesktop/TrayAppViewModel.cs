@@ -125,7 +125,13 @@ internal sealed class TrayAppViewModel : IDisposable
 
     private void Move(MoveDirection direction)
     {
-        var result = _desktops.MoveWindow(_foregroundWindowTracker.LastUsableWindow, direction, followWindow: true, wrap: true);
+        var hwnd = _foregroundWindowTracker.LastUsableWindow;
+        if (hwnd == IntPtr.Zero)
+        {
+            return;
+        }
+
+        var result = _desktops.MoveWindow(hwnd, direction, followWindow: true, wrap: true);
 
         if (!result.Success)
         {
