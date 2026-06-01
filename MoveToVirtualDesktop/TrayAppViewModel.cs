@@ -25,7 +25,7 @@ internal sealed class TrayAppViewModel : IDisposable
         _foregroundWindowTracker = new ForegroundWindowTracker();
         _nextClickedWindowMover = new NextClickedWindowMover(MoveClickedWindow);
         _hotkeyWindow = new HotkeyWindow(Move);
-        _trayIcon = new TrayIconHost("MoveToVirtualDesktop", ToggleTrayMenu);
+        _trayIcon = new TrayIconHost(string.Empty, ToggleTrayMenu);
 
         try
         {

@@ -184,10 +184,10 @@ internal sealed class TrayIconHost : IDisposable
             cbSize = (uint)Marshal.SizeOf<NativeMethods.NotifyIconData>(),
             hWnd = _windowHandle,
             uID = IconId,
-            uFlags = NativeMethods.NifMessage | NativeMethods.NifIcon | NativeMethods.NifTip | NativeMethods.NifShowTip,
+            uFlags = NativeMethods.NifMessage | NativeMethods.NifIcon,
             uCallbackMessage = CallbackMessage,
             hIcon = _iconHandle,
-            szTip = _toolTipText,
+            szTip = string.Empty,
             szInfo = string.Empty,
             szInfoTitle = string.Empty
         };
